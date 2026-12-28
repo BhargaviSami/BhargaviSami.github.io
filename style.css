@@ -1,4 +1,4 @@
-:root{--bg:#f7f8fc;--ink:#171a35;--muted:#585d7a;--accent:#3d3bb3;--line:#d9dbea}
+:root{--bg:#f7f8fc;--ink:#171a35;--muted:#585d7a;--accent:#3d3bb3;--line:#d9dbea;--card-bg:#fff;--card-shadow:rgba(0,0,0,0.1)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
 header{background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:center;padding:64px 24px}
@@ -14,8 +14,27 @@ section{padding:24px 0;border-bottom:1px solid var(--line)}
 h2{font:700 1.7rem Georgia,serif;color:var(--accent)}
 h3{margin:0;font-size:1.1rem}
 article{margin-bottom:20px}
+.project-card{background:var(--card-bg);border-radius:8px;padding:16px;box-shadow:0 2px 6px var(--card-shadow)}
+/* Project card media styling */
+.project-card img{width:100%;height:auto;border-radius:4px;margin-bottom:8px}
+.project-card .description{margin-top:4px;color:var(--muted)}
+.project-card .outcome{margin-top:4px;font-style:italic;color:var(--accent)}
+article{margin-bottom:20px}
 article p{margin:4px 0}
-.when{color:var(--muted);font-size:.95rem}
+/* Hover effect for project cards */
+.project-card:hover{transform:translateY(-2px);transition:transform 0.2s}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 32px}
+/* Main navigation bar */
+.main-nav{display:flex;gap:1rem;justify-content:center;background:#333;color:#fff;padding:0.5rem 0;position:sticky;top:0;z-index:1000}
+.main-nav a{color:#fff;text-decoration:none;font-weight:600;padding:0.5rem 1rem;border-radius:4px}
+.main-nav a:hover{background:#555}
+/* Smooth scrolling for intra‑page navigation */
+html{scroll-behavior:smooth}
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  header{flex-direction:column;text-align:center}
+  header img{margin-bottom:16px}
+  .grid{grid-template-columns:1fr}
+}
 dt{font-weight:700}
 dd{margin:0 0 12px;color:var(--muted)}
