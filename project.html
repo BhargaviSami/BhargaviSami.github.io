@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Project Details</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+  <main>
+    <section id="project" class="grid">
+      <!-- Project content will be inserted here by the script -->
+    </section>
+  </main>
+  <script type="module">
+    // Grab query param
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+    import { DATA } from './src/content.js';
+
+    if (id === null || isNaN(Number(id)) || Number(id) < 0 || Number(id) >= DATA.projects.length) {
+      document.getElementById('project').textContent = 'Project not found.';
+    } else {
+      const proj = DATA.projects[Number(id)];
+      // Update page title
+      document.title = proj.title;
+
+      const container = document.getElementById('project');
+      const card = document.createElement('article');
+      card.classList.add('project-card');
+
+      const title = document.createElement('h3');
+      title.textContent = proj.title;
+      card.appendChild(title);
+
+      const desc = document.createElement('p');
+      desc.textContent = proj.description;
+      card.appendChild(desc);
+
+      const outcome = document.createElement('p');
+      outcome.textContent = proj.outcome;
+      card.appendChild(outcome);
+
+      if (proj.tools && proj.tools.length) {
+        const toolsHeader = document.createElement('h4');
+        toolsHeader.textContent = 'Tools Used:';
+        card.appendChild(toolsHeader);
+
+        const ul = document.createElement('ul');
+        proj.tools.forEach(t => {
+          const li = document.createElement('li');
+          li.textContent = t;
+          ul.appendChild(li);
+        });
+        card.appendChild(ul);
+      }
+
+      const back = document.createElement('p');
+      back.innerHTML = '<a href="index.html" target="_self">← Back to portfolio</a>';
+      card.appendChild(back);
+
+      container.appendChild(card);
+    }
+  </script>
+</body>
+</html>

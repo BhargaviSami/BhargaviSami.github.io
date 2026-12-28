@@ -39,19 +39,29 @@ DATA.experience.forEach(entry => {
 });
 
 // Projects section – simple card layout
-DATA.projects.forEach((proj, idx) => {
-  const art = create("projects", "article", "");
-  art.classList.add("project-card");
-  if (proj.img) {
-    const img = document.createElement("img");
-    img.src = proj.img;
-    img.alt = `${proj.title} screenshot`;
-    art.appendChild(img);
-  }
-  create(art, "h3", proj.title);
-  create(art, "p", proj.description);
-  create(art, "p", proj.outcome);
-});
+  DATA.projects.forEach((proj, idx) => {
+    // Create an anchor that will open the project detail page in a new tab.
+    const link = create("projects", "a", "");
+    link.href = `project.html?id=${idx}`;
+    link.target = "_blank";
+    link.style.textDecoration = "none";
+    link.style.color = "inherit";
+
+    const art = document.createElement("article");
+    art.classList.add("project-card");
+    if (proj.img) {
+      const img = document.createElement("img");
+      img.src = proj.img;
+      img.alt = `${proj.title} screenshot`;
+      art.appendChild(img);
+    }
+    create(art, "h3", proj.title);
+    create(art, "p", proj.description);
+    create(art, "p", proj.outcome);
+    // Append card to the link, then the link to the projects container.
+    link.appendChild(art);
+    $("projects").appendChild(link);
+  });
 
 // Skills section – definition list
 Object.entries(DATA.skills).forEach(([skill, list]) => {
@@ -69,8 +79,4 @@ $("education").textContent = DATA.education;
 
 // Simple modal for project details (optional – not fully implemented for brevity)
 // For now, clicking a project card will alert its title.
-DATA.projects.forEach((proj, idx) => {
-  const art = $("projects").querySelectorAll("article")[idx];
-  art.style.cursor = "pointer";
-  art.onclick = () => alert(`Project: ${proj.title}`);
-});
+  // Remove the old click‑handler logic – we now use links.
