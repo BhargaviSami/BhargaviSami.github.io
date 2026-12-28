@@ -28,9 +28,9 @@ if (hero) {
   $('#linkedin').href = DATA.linkedin;
   $('#github').href = DATA.github;
   $('#resume').href = DATA.resume;
-33 | // (Already handled in hero section)
-if (githubEl) githubEl.href = DATA.github;
-
+  // The following line was a leftover from an earlier refactor and caused a reference error.
+  // It attempted to use an undefined variable `githubEl`.
+  // The GitHub link is already set above, so we simply remove the stray code.
 // Build sections
 DATA.experience.forEach(x => {
   const art = add('experience', 'article', '');
