@@ -1,7 +1,11 @@
-:root{--bg:#f7f8fc;--ink:#171a35;--muted:#585d7a;--accent:#3d3bb3;--line:#d9dbea;--card-bg:#fff;--card-shadow:rgba(0,0,0,0.1)}
+/* Base colours and typography – adapted to match the reference site */
+:root{--bg:#f7f8fc;--ink:#171a35;--muted:#585d7a;--accent:#3d3bb3;--line:#d9dbea;--card-bg:#fff;--card-shadow:rgba(0,0,0,0.1);--font-family:'Inter',system-ui,Arial,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--font-family)}
 header{background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:center;padding:64px 24px}
+/* The hero section now mirrors the reference layout – image on the left, text on the right */
+header{background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:center;padding:64px 24px;min-height:80vh;}
 header div{max-width:620px}
 header img{width:220px;height:220px;object-fit:cover;border-radius:50%;border:5px solid #9d9bff}
 h1{font:700 2.6rem/1.15 Georgia,serif;margin:0}
