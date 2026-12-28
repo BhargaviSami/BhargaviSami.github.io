@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sami Venkata Sai Bhargavi, Data Scientist</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <img id="photo" alt="">
+  <div>
+    <h1 id="name"></h1>
+    <p class="role" id="role"></p>
+    <p id="about"></p>
+    <p class="links"><a class="button" id="resume" download="Bhargavi_Sami_Resume.pdf">Download resume</a>
+    <a id="email">Email</a> <a id="linkedin">LinkedIn</a> <a id="github">GitHub</a></p>
+  </div>
+</header>
+<main>
+  <section><h2>Experience</h2><div id="experience"></div></section>
+  <section><h2>Projects</h2><div id="projects" class="grid"></div></section>
+  <section><h2>Skills</h2><dl id="skills"></dl></section>
+  <section><h2>Achievements</h2><ul id="achievements"></ul></section>
+  <section><h2>Education</h2><p id="education"></p></section>
+</main>
+<script src="content.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const add = (parent, tag, text) => { const e = document.createElement(tag); e.textContent = text || ""; $(parent) ? $(parent).append(e) : parent.append(e); return e; };
+["name","role","about","education"].forEach(k => $(k).textContent = DATA[k]);
+$("photo").src = DATA.photo; $("photo").alt = DATA.name;
+$("photo").onerror = e => e.target.hidden = true;
+$("resume").href = DATA.resume;
+$("email").href = "mailto:" + DATA.email;
+$("linkedin").href = DATA.linkedin;
+$("github").href = DATA.github;
+DATA.experience.forEach(x => { const a = add("experience","article"); add(a,"h3",x.title); add(a,"p",x.when).className="when"; add(a,"p",x.text); });
+DATA.projects.forEach(x => { const a = add("projects","article"); add(a,"h3",x.title); add(a,"p",x.text); });
+for (const [k,v] of Object.entries(DATA.skills)) { add("skills","dt",k); add("skills","dd",v); }
+DATA.achievements.forEach(x => add("achievements","li",x));
+</script>
+</body>
+</html>
