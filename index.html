@@ -8,20 +8,20 @@
 </head>
 <body>
   <!-- Hero section – matches the layout of the reference site -->
-  <section id="hero">
+  <header id="hero">
     <img id="photo" alt="Profile picture of Sami Venkata Sai Bhargavi" onerror="this.style.display='none'"/>
     <div>
       <h1 id="name"></h1>
       <p class="role" id="role"></p>
       <p id="about"></p>
       <nav class="links">
-        <a class="button" id="resume" download="Bhargavi_Sami_Resume.pdf" href="#">Download resume</a>
+        <a class="button" id="resume" download="resume.pdf" href="resume.pdf">Download resume</a>
         <a id="email" href="mailto:"></a>
-        <a id="linkedin" target="blank" rel="noopener noreferrer">LinkedIn</a>
-        <a id="github" target="blank" rel="noopener noreferrer">GitHub</a>
+        <a id="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a id="github" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
-  </section>
+  </header>
   <!-- Navigation -->
   <nav id="main-nav" class="main-nav">
     <a href="#hero">Home</a>
@@ -39,7 +39,7 @@
     <section id="education"></section>
   </main>
   <!-- Modal script is now in ./src/index.js -->
-  <script type="module" src="./src/index.js"></script>
+   <script type="module" defer src="src/index.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.1/dist/aos.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
