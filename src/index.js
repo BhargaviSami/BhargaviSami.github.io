@@ -10,31 +10,25 @@ const add = (parent, tag, text) => {
   return el;
 };
 
-// Populate basic info
-['name','role','about','education'].forEach(k => {
-  const el = $(k);
-  if (el) el.textContent = DATA[k];
-});
-
-// Set photo with fallback
-const photoEl = $('#photo');
-if (photoEl) {
-  photoEl.src = DATA.photo;
-  photoEl.alt = `Profile photo of ${DATA.name}`;
-  photoEl.onerror = () => { photoEl.style.display = 'none'; };
-}
-
-// Links
-const resumeEl = $('#resume');
-if (resumeEl) resumeEl.href = DATA.resume;
-const emailEl = $('#email');
-if (emailEl) {
-  emailEl.href = `mailto:${DATA.email}`;
-  emailEl.textContent = DATA.email;
-}
-const linkedinEl = $('#linkedin');
-if (linkedinEl) linkedinEl.href = DATA.linkedin;
-const githubEl = $('#github');
+// Populate basic hero info (photo, name, role, about, links)
+const hero = $('#hero');
+if (hero) {
+  // Photo already has id "photo" in the HTML
+  const photoEl = $('#photo');
+  if (photoEl) {
+    photoEl.src = DATA.photo;
+    photoEl.alt = `Profile photo of ${DATA.name}`;
+    photoEl.onerror = () => { photoEl.style.display = 'none'; };
+  }
+  $('#name').textContent = DATA.name;
+  $('#role').textContent = DATA.role;
+  $('#about').textContent = DATA.about;
+  $('#email').href = `mailto:${DATA.email}`;
+  $('#email').textContent = DATA.email;
+  $('#linkedin').href = DATA.linkedin;
+  $('#github').href = DATA.github;
+  $('#resume').href = DATA.resume;
+33 | // (Already handled in hero section)
 if (githubEl) githubEl.href = DATA.github;
 
 // Build sections

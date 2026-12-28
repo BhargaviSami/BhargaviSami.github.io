@@ -73,7 +73,8 @@ export const DATA = {
   achievements: [
     "Winner, SAP AI Hackathon (SAP Labs)",
     "SAP Certified: SAP Generative AI Developer",
-    "Best Intern Award, Calsoft, 2022"
+    "Best Intern Award, Calsoft, 2022",
+    "Participation in DCOM and Invent – active participation in technical events"
   ],
-  education: "B.Tech in Computer Science Engineering, QIS College of Engineering and Technology, Ongole (2018 to 2022)"
+  education: "B.Tech in Computer Science Engineering, QIS College of Engineering and Technology, Ongole, India (2018 to 2022)"
 };
