@@ -9,33 +9,28 @@
 <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.1/dist/aos.css" />
 </head>
-<header>
-  <img id="photo" alt="Profile picture of Sami Venkata Sai Bhargavi" onerror="this.style.display='none'"/>
-  <div>
-    <h1 id="name"></h1>
-    <p class="role" id="role"></p>
-    <p id="about"></p>
-    <nav class="links">
-      <a class="button" id="resume" download="Bhargavi_Sami_Resume.pdf" href="#">Download resume</a>
-      <a id="email" href="mailto:"></a>
-      <a id="linkedin" target="_blank" rel="noopener noreferrer"></a>
-      <a id="github" target="_blank" rel="noopener noreferrer"></a>
-  <!-- Navigation bar for quick section access -->
-  <nav id="main-nav" class="main-nav">
-    <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#skills">Skills</a>
-    <a href="#achievements">Achievements</a>
-    <a href="#education">Education</a>
-  </nav>
-    </nav>
-  </div>
-</header>
-      <a id="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a id="github" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </p>
-  </div>
-</header>
+  <header>
+   <img id="photo" alt="Profile picture of Sami Venkata Sai Bhargavi" onerror="this.style.display='none'"/>
+   <div>
+     <h1 id="name"></h1>
+     <p class="role" id="role"></p>
+     <p id="about"></p>
+     <nav class="links">
+       <a class="button" id="resume" download="Bhargavi_Sami_Resume.pdf" href="#">Download resume</a>
+       <a id="email" href="mailto:"></a>
+       <a id="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+       <a id="github" target="_blank" rel="noopener noreferrer">GitHub</a>
+     </nav>
+     <!-- Navigation bar for quick section access -->
+     <nav id="main-nav" class="main-nav">
+       <a href="#experience">Experience</a>
+       <a href="#projects">Projects</a>
+       <a href="#skills">Skills</a>
+       <a href="#achievements">Achievements</a>
+       <a href="#education">Education</a>
+     </nav>
+   </div>
+ </header>
 <main>
   <section data-aos="fade-up"><h2>Experience</h2><div id="experience"></div></section>
   <section data-aos="fade-up"><h2>Projects</h2><div id="projects" class="grid"></div></section>
@@ -71,8 +66,11 @@ if (photoEl) {
 // Links
 const resumeEl = $('#resume');
 if (resumeEl) resumeEl.href = DATA.resume;
-const emailEl = $('#email');
-if (emailEl) emailEl.href = `mailto:${DATA.email}`;
+  const emailEl = $('#email');
+  if (emailEl) {
+    emailEl.href = `mailto:${DATA.email}`;
+    emailEl.textContent = DATA.email;
+  }
 const linkedinEl = $('#linkedin');
 if (linkedinEl) linkedinEl.href = DATA.linkedin;
 const githubEl = $('#github');
